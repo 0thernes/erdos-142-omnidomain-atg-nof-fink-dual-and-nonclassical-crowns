@@ -1,0 +1,29 @@
+schema_version: "1.2"
+id: erdos-142-omnidomain-atg-nof-fink-dual-and-nonclassical-crowns
+title: "Omnidomain Additive-Combinatorial Frontiers in Zero-Mathlib Lean 4: Hubicka FIN_k Largeness, Bochner-Delsarte and Paley Sarkozy Duality, NOF Grid-Norm Separation, Non-Classical Gowers and Quantum Stabilizer Rigidity, Abelian-Code Submodularity, and Sovereign Curved Behrend Bridges for Erdos Problem #142"
+author:
+  name: Alexander Stephen Donahue
+  orcid: 0009-0006-8168-9648
+  affiliation: "Independent Researcher, Spokane, WA, USA"
+  email: 0_0@0thernes.art
+  url: https://0thernes.art
+  github: https://github.com/0thernes
+license: Apache-2.0
+lean:
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: false
+  auto_implicit: false
+  warning_as_error: true
+  root_targets:
+    - OmniFrontier
+    - Solution
+    - VerifyAxioms
+  allowed_axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  leanchecker_fresh: true
+epistemic_status:
+  erdos_142_open: true
+  peer_reviewed: false
+  scope: "Six zero-Mathlib pure-kernel Lean 4.36.0 frontier pillars (12,797 lines across 12 files, 102 audited declarations, 0 sorry, 0 native_decide, 0 maxHeartbeats): (1) Constructive Gowers FIN_k cardinality, all-(A,r,d) Hales-Jewett, off-diagonal & integer-sum Folkman, ultrafilter-free Hubicka (Dec 2026) FIN_k largeness & lower-level insensitivity, and exact quantitative finite sumset extraction; (2) Cyclic Bochner-Delsarte PSD duality, pure-integer Bose-Mesner all-k-power Sarkozy bound, sharp |A|^2 <= p Paley bound for every symmetric index-2 subgroup, |A| <= 1 when -1 is a non-residue, constant-density pZ/p^kZ obstruction for every prime p and k >= 2, and 15 pure-kernel exact cyclic cubic-Sarkozy extremals (N = 7..19, 25, 31); (3) 3-party and 4-party deterministic NOF Chandra-Furst-Lipton corners lower bounds, exact converse lifting 3-AP-free colorings to Exactly-N cylinder covers, all-(n,k) exponential separation of 3-box norm vs slice K_{2,k}/Schatten-2k norms (arXiv:2505.01587 Footnote-4 tensor), and exact K_3/C_4/BNS mixing inequalities; (4) Exact all-k dyadic (U^{k+1}) and ternary (U^{2k}) non-classical polynomial carry-phase towers with sharp lower bounds, all-n quantum Weyl-Pauli 4th-moment = 2^n U^3^8 identity, +/-1 stabilizer rigidity, exact 3-qubit CCZ magic gap 11/32, and exact all-N 4D Partition Rank 1 vs Slice Rank N separation on I_N tensor I_N; (5) Abelian product-code Lagrange & projection submodularity, cut-rank divisibility, universal d-corner non-MDS separation (m^{d+1} < m^{2d} for d >= 3), Rado-Edmonds matroid greedy optimality via Lovasz-extension Abel summation-by-parts, and adelic v_p ultrametric & odd-prime 3-AP scale lock; (6) Sovereign digit-curvature Behrend construction, multiplicative prime-encoding 3-AP and k-AP-free exports, 6-element geometric-3-AP-free witness [12,18,20,45,50,75], and simultaneous parabola + 3-AP-free curved lattice shells. Erdos Problem #142 itself remains OPEN."

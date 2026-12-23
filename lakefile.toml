@@ -1,0 +1,19 @@
+name = "erdos-142-omnidomain-atg-nof-fink-dual-and-nonclassical-crowns"
+version = "1.0.0"
+defaultTargets = ["OmniFrontier", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "OmniFrontier"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

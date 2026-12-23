@@ -1,0 +1,416 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=1.5em
+\raggedbottom
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds\do\_\do\.\do\/\do\-}
+\makeatother
+
+\newcommand{\code}[1]{{\normalfont\small\texttt{\nolinkurl{#1}}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\FIN}{\mathrm{FIN}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\SR}{\mathrm{SR}}
+\newcommand{\rk}{\mathrm{rk}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Omnidomain Additive-Combinatorial Frontiers in Zero-Mathlib Lean~4]{%
+Omnidomain Additive-Combinatorial Frontiers in Zero-Mathlib Lean~4:\\
+Hubi\v{c}ka $\mathrm{FIN}_k$ Largeness, Bochner--Delsarte and Paley S\'{a}rk\"{o}zy Duality,\\
+NOF Grid-Norm Separation, Non-Classical Gowers and Quantum Stabilizer Rigidity,\\
+Abelian-Code Submodularity, and Sovereign Curved Behrend Bridges}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Source repository: \url{https://github.com/0thernes/erdos-142-omnidomain-atg-nof-fink-dual-and-nonclassical-crowns}.
+This work has not been peer reviewed. Erd\H{o}s Problem~\#142 remains open.}
+
+\subjclass[2020]{Primary 11B30, 11B25, 05D10, 68V20; Secondary 68Q11, 81P45, 05B35}
+\keywords{Erd\H{o}s Problem \#142, Gowers $\mathrm{FIN}_k$ theorem, Hales--Jewett theorem, Folkman theorem, Bochner--Delsarte duality, Paley S\'{a}rk\"{o}zy theorem, cubic S\'{a}rk\"{o}zy extremals, Number-on-Forehead communication complexity, Chandra--Furst--Lipton corners, non-classical polynomials, Gowers norms, quantum stabilizer states, partition rank vs.\ slice rank, abelian-code submodularity, Rado--Edmonds matroid greedy optimality, Behrend construction, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.36.0 formalization (12 files, 12{,}797 lines, 278 proved theorems, 102 axiom-audited declarations, zero \code{sorry}, zero \code{native_decide}, independently replayed by \code{lake env leanchecker --fresh Solution}) unifying six cross-domain research pillars surrounding Erd\H{o}s Problem~\#142 (the quantitative asymptotic behaviour of $r_k(N)$, which remains open).
+First, we mechanize Gowers's $\FIN_k$ tetris algebra, constructive all-$(A,r,d)$ Hales--Jewett and all-$(m,r)$ Folkman finite-unions and integer-sums theorems, Hubi\v{c}ka's (December~2026) ultrafilter-free $\FIN_k$ largeness and lower-level shift insensitivity calculus, and exact finite sumset extraction over $\Z/N\Z$ and $\N$.
+Second, we develop exact-integer cyclic Bochner--Delsarte PSD duality, a zero-complex-number Bose--Mesner all-$k$-power S\'{a}rk\"{o}zy bound over $\F_p$, a pure-integer proof of the sharp Paley bound $|A|^2 \le p$ for every symmetric index-$2$ subgroup of $\F_p^\times$, the universal prime-power constant-density obstruction $p\Z/p^k\Z$, and a sound pure-kernel branch-and-bound verifier certifying all 15 exact cyclic cubic-S\'{a}rk\"{o}zy extremals for $N \in \{7,\dots,19,25,31\}$.
+Third, we formalize deterministic 3-party and 4-party Number-on-Forehead (NOF) Chandra--Furst--Lipton corners lower bounds, the exact converse cylinder cover on $[0,4N]$, the all-$(n,k)$ exponential separation between the 3-box norm and slice $K_{2,k}$/Schatten-$2k$ norms on the Kelley--Lyu Footnote-4 tensor, and exact $K_3$/$C_4$/Babai--Nisan--Szegedy mixing inequalities.
+Fourth, we prove exact all-$k$ divisibility and sharp non-divisibility for both dyadic ($2^k \mid \Delta^{k+1}\wt_2$) and ternary ($3^k \mid \Delta^{2k}\wt_3$) non-classical carry-phase towers, the exact all-$n$ quantum Weyl--Pauli fourth-moment identity $W^4(\psi) = 2^n \|\psi\|_{U^3}^8$ with $\pm 1$ stabilizer rigidity and exact 3-qubit CCZ magic gap $11/32$, and exact all-$N$ 4D tensor separation $\PR_4(I_N \otimes I_N) = 1$ vs.\ $\SR_4(I_N \otimes I_N) = N$.
+Fifth, we prove abelian product-code Lagrange and multiplicative projection submodularity, a universal $d$-corner non-MDS cut-rank law ($m^{d+1} < m^{2d}$ for all $d \ge 3$), Rado--Edmonds matroid greedy optimality via Lov\'{a}sz-extension Abel summation-by-parts, and the $p$-adic ultrametric 3-AP scale lock.
+Sixth, we establish a fully self-contained digit-curvature Behrend construction, multiplicative prime-encoding exports for 3-AP-free and general $k$-AP-free sets, and simultaneous generalized parabola and 3-AP-free curved lattice shells.
+All theorems are cross-checked by 10 non-vacuity witnesses, 8 adversarial negative controls, a live Lean kernel negative tamper test, and an AST-audited zero-float exact-integer Python oracle.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Boundaries}\label{sec:intro}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP), generalizing the classical Erd\H{o}s--Tur\'{a}n conjecture \cite{ErdosTuran1936}. Despite landmark advances on $k=3$ by Kelley and Meka \cite{KelleyMeka2023} and the classical lower bound of Behrend \cite{Behrend1946}, Erd\H{o}s Problem~\#142 remains \emph{open worldwide}.
+
+Modern attacks on $r_k(N)$ sit at the crossroads of six distinct mathematical disciplines: (i)~infinite and finite Ramsey/$\FIN_k$ combinatorics \cite{HalesJewett1963,Gowers1992,Hubicka2026,MoreiraVersteegen2026}; (ii)~Fourier-free spectral and linear-programming duality on difference sets \cite{Delsarte1973,Sarkozy1978}; (iii)~multiparty Number-on-Forehead (NOF) communication complexity and grid-norm sifting \cite{ChandraFurstLipton1983,BabaiNisanSzegedy1992,KelleyLyu2025}; (iv)~low-characteristic non-classical Gowers uniformity, quantum stabilizer testing, and high-order tensor rank \cite{TaoZiegler2012,GrossNezamiWalter2021,BrietEtAl2026,Naslund2020}; (v)~submodular coding/matroid polyhedra and $p$-adic ultrametric geometry \cite{Rado1957,Edmonds1971,Lovasz1983}; and (vi)~curved lattice constructions transferring additive Behrend barriers to multiplicative progressions and parabolic patterns \cite{Behrend1946}.
+
+\subsection{Epistemic Integrity and Scope}
+To maintain rigorous scholarly boundaries, we state explicitly:
+\begin{enumerate}
+\item \textbf{Open problem status:} Erd\H{o}s Problem~\#142 remains open; zero grand unsolved problems ($0/1{,}900$) are claimed retired by this work.
+\item \textbf{Peer-review status:} This manuscript and its accompanying Lean~4 repository have \emph{not} been peer reviewed.
+\item \textbf{Epistemic separation:} We distinguish strictly between (a)~newly certified finite extremal classifications, algebraic/rank separations, and curved-shell constructions (all 15 pure-kernel cyclic cubic-S\'{a}rk\"{o}zy extremals $N \in \{7,\dots,19,25,31\}$, the pure-integer Paley $|A|^2 \le p$ theorem, the exact all-$N$ 4D $\PR_4 = 1$ vs.\ $\SR_4 = N$ separation, the universal $d$-corner non-MDS law, and simultaneous parabola and 3-AP-free curved lattice shells), and (b)~independent zero-Mathlib Lean~4.36.0 mechanizations of published or preprint theorems (Hales--Jewett, Folkman, Hubi\v{c}ka $\FIN_k$ largeness, Bochner--Delsarte duality, Chandra--Furst--Lipton, Kelley--Lyu Footnote-4, Babai--Nisan--Szegedy, Tao--Ziegler carry-phase towers, Gross--Nezami--Walter stabilizer-$U^3$ identity, Rado--Edmonds greedy optimality, and Behrend). Per-claim epistemic classes are catalogued in \mbox{\code{CLAIMS.md}} and \mbox{\code{STATEMENT_FIDELITY.md}}.
+\item \textbf{Zero-Mathlib trust base:} All 12 Lean files compile under \code{leanprover/lean4:v4.36.0} with \code{autoImplicit = false}, \code{warningAsError = true}, zero Mathlib dependencies, zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, zero \code{maxHeartbeats} overrides, and standard axioms only (\code{propext}, \code{Classical.choice}, \code{Quot.sound}). Every crown specification in \code{Challenge.lean} is proved in \code{Solution.lean} and replayed from scratch by \code{lake env leanchecker --fresh Solution}.
+\item \textbf{Transparent AI-assistance disclosure:} This research suite, formalization architecture, verification oracle, and manuscript were conceived, directed, audited, and published by Alexander Stephen Donahue (ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}) with AI-assisted formal proof engineering. Verification rests strictly on the Lean~4.36.0 kernel, \code{leanchecker --fresh}, and the independent exact-integer Python oracle.
+\end{enumerate}
+
+\FloatBarrier
+\section{Pillar 1: Constructive \texorpdfstring{$\FIN_k$}{FIN-k} Tetris Algebra, Hales--Jewett, Folkman, Hubi\v{c}ka Largeness, and Sumset Extraction}\label{sec:pillar1}
+
+Module \code{OmniFrontier/HubickaFinKAndProofMining.lean} (2{,}901 lines, namespace \code{OmniFrontier.HubickaFinK}) formalizes five interlocking Ramsey-theoretic and density-extraction layers completely free of Stone--{\v C}ech ultrafilters.
+
+\subsection{Gowers \texorpdfstring{$\FIN_k$}{FIN-k} Space and Tetris Homomorphism}
+For $k, n \in \N$, let $\FIN_k(n)$ denote the set of base-$(k+1)$ length-$n$ words over $\{0,\dots,k\}$ attaining the maximum digit $k$ at least once, and define the Gowers tetris map $T(p)(i) = \max(p(i) - 1, 0)$ with $j$-fold iterate $T^j(p)(i) = \max(p(i) - j, 0)$ \cite{Gowers1992}.
+
+\begin{theorem}[$\FIN_k$ Exact Cardinality and Tetris Homomorphism]\label{thm:fink-card}
+For all $k, n \in \N$,
+\[
+|\FIN_k(n)| + k^n = (k+1)^n, \qquad |\FIN_k(n)| = (k+1)^n - k^n.
+\]
+Moreover, whenever $p, q : \N \to \N$ have disjoint supports ($\forall i,\; p(i)=0 \lor q(i)=0$), for every $j \in \N$,
+\[
+T^j(p + q) = T^j(p) + T^j(q).
+\]
+\emph{(Lean: \code{finK_cardinality_exact}, \code{finK_cardinality_sub}, \code{tetris_blockAdd_disjoint}.)}
+\end{theorem}
+
+\subsection{Constructive All-\texorpdfstring{$(A,r,d)$}{(A,r,d)} Hales--Jewett and Folkman Theorems}
+Using constructive Shelah-style block induction and disjoint binary-block embeddings (avoiding both Mathlib and ultrafilters), we establish the multidimensional Hales--Jewett theorem \cite{HalesJewett1963} and the off-diagonal and integer-sum Folkman theorems \cite{GRS1990}.
+
+\begin{theorem}[Hales--Jewett and Folkman Finite-Sums]\label{thm:hj-folkman}
+\leavevmode
+\begin{enumerate}
+\item For all $A \ge 1$, $r \ge 1$, and $d \ge 0$, there exists $N \in \N$ such that every $r$-coloring of $[A]^N$ admits a monochromatic $d$-dimensional combinatorial subspace (\code{hales_jewett_1d}, \code{hales_jewett_dim_d}).
+\item For all $r \ge 1$ and targets $m_0,\dots,m_{r-1} \in \N$, there exists $N \in \N$ such that every $r$-coloring of $\FIN_1(N)$ contains a color-$c$ monochromatic finite-union system of $m_c$ pairwise disjoint nonempty blocks for some $c < r$ (\code{folkman_off_diagonal_all_r}, \code{folkman_finite_unions_all_m_r}).
+\item Consequently, for all $m \ge 0$ and $r \ge 1$, there exists $M \ge 1$ such that every $r$-coloring of $\{1,\dots,M\}$ admits positive integers $x_1,\dots,x_m$ whose $2^m - 1$ nonempty subset sums all lie in $\{1,\dots,M\}$ and share a single color (\code{folkman_integer_finite_sums_all_m_r}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Hubi\v{c}ka Ultrafilter-Free \texorpdfstring{$\FIN_k$}{FIN-k} Largeness and Sumset Extraction}
+In December~2026, Hubi\v{c}ka \cite{Hubicka2026} gave an elementary, ultrafilter-free combinatorial proof of Gowers's $\FIN_k$ theorem via a hereditary largeness predicate on strictly ordered block sequences $B = (B_0 < B_1 < \dots)$ in $\FIN_k$. A property $X$ is \emph{large} on $B$ (\code{IsLarge B X}) if every sub-block-sequence $C \le B$ (\code{SubBlockSeq C B}) contains some $p \in \langle C \rangle_k$ satisfying $X(p)$.
+
+\begin{theorem}[Hubi\v{c}ka Largeness Calculus and Insensitivity]\label{thm:hubicka}
+Let $k \in \N$, $r \ge 1$, and let $B$ be a strictly ordered block sequence in $\FIN_k$.
+\begin{enumerate}
+\item \emph{Hereditary closure and finite partition regularity:} If $C \le B$ and $X$ is large on $B$, then $X$ is large on $C$; for every $r$-coloring $\chi$ of $\langle B \rangle_k$, there exist $c < r$ and $C \le B$ such that $\{p : \chi(p) = c\}$ is large on $C$ (\code{isLarge_hereditary}, \code{isLarge_partition_regular_binary}, \code{isLarge_partition_regular_fin}).
+\item \emph{Lower-level shift insensitivity:} For every $e \le k$ and extensional $r$-coloring $\chi : (\N \to \N) \to \{0,\dots,r-1\}$, there exist $s \in \langle B \rangle_{\le k}$ and $C \le B$ such that $\{y : \chi(s + y) = \chi(y)\}$ is large on $C$ (\code{hubicka_large_shift_colouring_exists}, \code{hubicka_fink_lower_level_insensitivity}).
+\end{enumerate}
+\end{theorem}
+
+As a finite constructive counterpart to infinite sumset extraction in positive-density sets \cite{MoreiraVersteegen2026}, we also formalize exact double-counting pigeonhole bounds over $\Z/N\Z$ and $\N$.
+
+\begin{theorem}[Quantitative Finite Sumset Extraction]\label{thm:sumset-extract}
+\leavevmode
+\begin{enumerate}
+\item For all $N \ge 1$, $s \ge 1$, and $A \subseteq \Z/N\Z$, there exist a length-$s$ tuple $B_1 \in (\Z/N\Z)^s$ and $B_2 \subseteq \Z/N\Z$ with $B_1 + B_2 \subseteq A$ (mod $N$) such that $|A|^s \le N^{s-1} |B_2|$ (\code{quantitative_finite_sumset_extraction_cyclic}).
+\item For all $N \ge 2$ and $A \subseteq [0,N)$, there exist $1 \le d < N$ and $B_2 \subseteq A$ with $B_2 + d \subseteq A \cap [0,N)$ such that $|A|(|A|-1) \le 2(N-1)|B_2|$ (\code{quantitative_finite_sumset_pair_nat}).
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 2: Bochner--Delsarte Duality, Bose--Mesner and Paley S\'{a}rk\"{o}zy, and 15 Exact Cubic Extremals}\label{sec:pillar2}
+
+Module \code{OmniFrontier/BochnerDelsarteDualSarkozy.lean} (3{,}006 lines, namespace \code{OmniFrontier.BochnerDelsarte}) replaces complex Fourier analysis on $\Z/N\Z$ with purely integer quadratic-form positivity and exact association-scheme identities \cite{Delsarte1973,Sarkozy1978}.
+
+\subsection{Cyclic Bochner--Delsarte Duality and Bose--Mesner / Paley Bounds}
+A kernel $w : \Z/N\Z \to \Z$ is \emph{cyclic positive semidefinite} (\code{IsCyclicPSD N w}) if $\sum_{x,y \in \Z/N\Z} v(x) v(y) w(x - y) \ge 0$ for all $v : \Z/N\Z \to \Z$. Every autocorrelation $w(d) = \sum_t g(t) g(t+d)$ is cyclic PSD (\code{autoCorrKernel_isCyclicPSD}).
+
+\begin{theorem}[Bochner--Delsarte Duality and Subgroup S\'{a}rk\"{o}zy Bounds]\label{thm:bochner-paley}
+\leavevmode
+\begin{enumerate}
+\item \emph{Cyclic LP duality:} Let $N \ge 1$, $D, A \subseteq \Z/N\Z$ with $(A - A) \cap D = \emptyset$, and let $w$ be cyclic PSD with $w(d) \le 0$ for all $d \neq 0$ such that $d \notin D$. Then
+\[
+|A| \sum_{d \in \Z/N\Z} w(d) \le N\, w(0),
+\]
+proved in \code{bochner_delsarte_dual_bound}.
+\item \emph{All-$k$-power Bose--Mesner S\'{a}rk\"{o}zy bound:} For every prime $p$, every symmetric multiplicative subgroup $H \le \F_p^\times$ ($-H = H$), and every $H$-difference-free subset $A \subseteq \F_p$,
+\[
+|A|^2 |H|^2 \le (p - |H|)(p - |A|)^2,
+\]
+proved in \code{all_k_power_sarkozy_fp_bound}.
+\item \emph{Sharp Paley $\sqrt{p}$ theorem (pure $\Z$ proof):} If in addition $2|H| + 1 = p$ (the quadratic-residue Paley case $p \equiv 1 \pmod 4$), then
+\[
+|A|^2 \le p,
+\]
+proved in \code{paley_sarkozy_sharp_sqrt_p_bound}.
+\item \emph{Non-symmetric collapse and prime-power obstruction:} If $D \cup (-D) = \F_p \setminus \{0\}$ (e.g.\ quadratic residues for $p \equiv 3 \pmod 4$), then every $D$-difference-free $A \subseteq \F_p$ satisfies $|A| \le 1$ (\code{square_diff_free_le_one_of_minus_one_nonsquare}). Conversely, for every prime $p$ and $k \ge 2$, the subgroup $p\Z/p^k\Z \subset \Z/p^k\Z$ has size $p^{k-1}$ and avoids all nonzero $k$-th power differences (\code{prime_power_ring_constant_density_kth_power_free}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch of (3)]
+Let $M_H$ be the $p \times p$ adjacency matrix of the Paley graph $(x - y) \in H$. Because $H$ is a symmetric index-$2$ subgroup of $\F_p^\times$ ($2|H| + 1 = p$), counting common neighbors via coset shifts yields the exact integer strongly-regular identity $(2M_H + I)^2 v = p v$ on every zero-mean vector $v \in \Z^p$. Taking $v = p \mathbf{1}_A - |A| \mathbf{1}$ and exploiting $(M_H \mathbf{1}_A)(x) = 0$ on $x \in A$ gives the exact integer norm identity $\|(2M_H + I)v\|^2 = p \|v\|^2$, which rearranges immediately to $|A|(p - |A|)(p - |A|^2) \ge 0$, hence $|A|^2 \le p$ without complex eigenvalues or Gauss sums.
+\end{proof}
+
+\subsection{Complete Pure-Kernel Classification of 15 Cyclic Cubic-S\'{a}rk\"{o}zy Moduli}
+We formalize a sound pure-kernel bitmask branch-and-bound verifier (\code{bnb_no_indep_gt_sound}, \code{cubic_upper_bound_of_bnb}) and certify the exact maximum size $r_{\mathrm{cube}}(\Z/N\Z)$ of a subset avoiding nonzero cubic differences $y^3 \not\equiv 0 \pmod N$ across 15 moduli without \code{native_decide}.
+
+\begin{theorem}[15 Exact Cyclic Cubic-S\'{a}rk\"{o}zy Extremals]\label{thm:cubic-15}
+The exact extremal values $r_{\mathrm{cube}}(\Z/N\Z)$ across all 13 consecutive moduli $7 \le N \le 19$, the prime square $N = 25$, and the prime $p = 31$ are given by Table~\ref{tab:cubic-15} (\code{exact_cubic_sarkozy_15_moduli}).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Pure-kernel (zero \code{native_decide}) exact cyclic cubic-S\'{a}rk\"{o}zy extremals $r_{\mathrm{cube}}(\Z/N\Z)$ across 15 moduli ($N \in \{7,\dots,19,25,31\}$).}
+\label{tab:cubic-15}
+{\small
+\begin{tabular}{@{}rrlll@{}}
+\toprule
+$N$ & $r_{\mathrm{cube}}$ & Residue Type & Lean Theorem & Verified Extremal Witness \\
+\midrule
+7  & 3 & prime $p \equiv 1 \pmod 3$ & \code{exact_cubic_p7}  & $\{0, 2, 4\}$ \\
+8  & 4 & prime power $2^3$ & \code{exact_cubic_N8}  & $\{0, 2, 4, 6\}$ ($2\Z/8\Z$) \\
+9  & 4 & prime square $3^2$ & \code{exact_cubic_N9}  & $\{0, 2, 4, 6\}$ \\
+10 & 1 & $2 \cdot 5$ (all $\ne 0$ cubic) & \code{exact_cubic_N10} & $\{0\}$ \\
+11 & 1 & prime $p \equiv 2 \pmod 3$ & \code{exact_cubic_N11} & $\{0\}$ \\
+12 & 2 & $4 \cdot 3$ & \code{exact_cubic_N12} & $\{0, 2\}$ \\
+13 & 4 & prime $p \equiv 1 \pmod 3$ & \code{exact_cubic_p13} & $\{0, 2, 4, 6\}$ \\
+14 & 3 & $2 \cdot 7$ & \code{exact_cubic_N14} & $\{0, 2, 4\}$ \\
+15 & 1 & $3 \cdot 5$ & \code{exact_cubic_N15} & $\{0\}$ \\
+16 & 4 & prime power $2^4$ & \code{exact_cubic_N16} & $\{0, 2, 4, 6\}$ \\
+17 & 1 & prime $p \equiv 2 \pmod 3$ & \code{exact_cubic_N17} & $\{0\}$ \\
+18 & 4 & $2 \cdot 9$ & \code{exact_cubic_N18} & $\{0, 2, 4, 6\}$ \\
+19 & 4 & prime $p \equiv 1 \pmod 3$ & \code{exact_cubic_p19} & $\{0, 2, 4, 6\}$ \\
+25 & 5 & prime square $5^2$ ($5\Z/25\Z$) & \code{exact_cubic_N25} & $\{0, 5, 10, 15, 20\}$ \\
+31 & 6 & prime $p \equiv 1 \pmod 3$ (non-AP) & \code{exact_cubic_p31} & $\{0, 3, 6, 12, 17, 24\}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Observe two sharp structural phenomena certified in Table~\ref{tab:cubic-15}: (1)~at $N = 25$, although $r_{\mathrm{cube}}(\F_5) = 1$, lifting to $\Z/25\Z$ jumps to $r_{\mathrm{cube}}(\Z/25\Z) = 5$ via the constant-density ideal $5\Z/25\Z$; and (2)~at $p = 31$, the optimal family breaks arithmetic-progression symmetry, attaining $r_{\mathrm{cube}}(\F_{31}) = 6$ via the non-AP witness $\{0, 3, 6, 12, 17, 24\}$.
+
+\FloatBarrier
+\section{Pillar 3: NOF Corners Reductions, Footnote-4 Exponential Separation, and BNS Mixing}\label{sec:pillar3}
+
+Module \code{OmniFrontier/NOFGridNormAndMatrixMixing.lean} (1{,}427 lines, namespace \code{OmniFrontier.NOFGridNorm}) formalizes the bidirectional bridge between multiparty Number-on-Forehead (NOF) communication complexity, corners, and hypergraph box norms \cite{ChandraFurstLipton1983,BabaiNisanSzegedy1992,KelleyLyu2025}.
+
+\begin{theorem}[Chandra--Furst--Lipton 3-Party and 4-Party NOF Reductions and Converse]\label{thm:nof-cfl}
+\leavevmode
+\begin{enumerate}
+\item Every deterministic 3-party NOF protocol $P$ of depth $c$ computing $\mathbf{1}[x+y+z = 2M]$ on $[0,M)^2 \times [0,2M]$ partitions its 1-inputs into at most $2^c$ monochromatic 3-cylinders, each projecting to a 2D corner-free subset of $[0,M)^2$; hence $M^2 \le 2^c \cdot c_2(M)$ (\code{nof3_protocol_cylinder_partition}, \code{cylinder3_monochromatic_is_cornerFree2D}, \code{nof3_exactly_N_corners_lower_bound}).
+\item \emph{Exact converse:} Any $T$-coloring $\mathrm{col} : [0,4N] \to \{0,\dots,T-1\}$ with no monochromatic nontrivial 3-AP yields an explicit family of $T$ 3-cylinders $\mathrm{cyl}_i(x,y,z)$ (testing $N+y+2z$, $2N+z-x$, and $3N-2x-y$) that exactly covers $\{(x,y,z) \in [0,N]^3 : x+y+z = N\}$ (\code{ap3_free_coloring_to_nof3_cylinder_cover}).
+\item Every deterministic 4-party NOF protocol $P$ of depth $c$ computing $\mathbf{1}[x+y+z+w = 3M]$ on $[0,M)^3 \times [0,3M]$ satisfies $M^3 \le 2^c \cdot c_3(M)$, where $c_3(M)$ is the 3D corner-free ceiling (\code{nof4_exactly_N_3d_corners_lower_bound}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Formalization in Lean~4 surfaced a sharp domain detail in the converse theorem: for $x, y, z \in [0,N]$, the linear form $N + y + 2z$ ranges up to $4N$ (not $3N$), so the 3-AP-free coloring must cover $[0,4N]$ to prevent out-of-range evaluations.
+\end{remark}
+
+Next, we formalize the exact all-$(n,k)$ exponential separation highlighted in Footnote~4 of Kelley--Lyu \cite{KelleyLyu2025}, together with exact $K_3$/$C_4$ and Babai--Nisan--Szegedy \cite{BabaiNisanSzegedy1992} box-norm mixing inequalities. Define on $N = 2^n$ the 3-cylinder tensor
+\[
+F_n(x, y, z) = (-1)^{\langle y, z \rangle_{\F_2} + \langle x, z \rangle_{\F_2} + \langle x, y \rangle_{\F_2}}.
+\]
+
+\pagebreak
+\begin{theorem}[Footnote-4 Exponential Separation and BNS Mixing]\label{thm:footnote4-bns}
+\leavevmode
+\begin{enumerate}
+\item For every $n \ge 0$ and $k \ge 1$ ($N = 2^n$), every fixed-$z$ 2D slice $M_z(x,y) = F_n(x,y,z)$ satisfies the exact orthogonal Gram identity $M_z M_z^T = N I_N$ (\code{footnote4F_slice_gram_exact}). Consequently,
+\[
+\|F_n\|_{\square_3}^8 = N^6, \qquad \|M_z\|_{K_{2,k}}^{2k} = N^{k+1}, \qquad \mathrm{Tr}\!\left((M_z M_z^T)^k\right) = N^{k+1}
+\]
+for every $z < N$ (\code{footnote4_u3_vs_u2k_exponential_separation}). Thus $F_n$ has maximal normalized 3-box norm $1$ while every 2D slice has exponentially small normalized $K_{2,k}$ and Schatten-$2k$ norm $N^{-(k-1)/(2k)}$.
+\item For all $N \in \N$ and integer matrices $f, g, h : [0,N)^2 \to \Z$,
+\[
+\left(\sum_{x,y,z < N} f(x,y) g(y,z) h(x,z)\right)^4 \le \|f\|_F^4 \cdot \|g\|_{\square_2}^4 \cdot \|h\|_{\square_2}^4,
+\]
+proved in \code{graph_k3_c4_box_mixing_bound}.
+\item For every tensor $F : [0,N)^3 \to \Z$ and bounded cylinder factors $a(y,z), b(x,z), c(x,y) \in \{-1,0,1\}$,
+\[
+\left(\sum_{x,y,z < N} F(x,y,z)\, a(y,z)\, b(x,z)\, c(x,y)\right)^8 \le N^{18} \|F\|_{\square_3}^8,
+\]
+proved in \code{nof3_cylinder_discrepancy_box3_bound}, attaining exact equality $N^{24} = N^{18} \cdot N^6$ on $F_n$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 4: Non-Classical \texorpdfstring{$U^s$}{Us} Towers, Quantum Stabilizer Rigidity, and 4D Tensor Rank}\label{sec:pillar4}
+
+The module \code{OmniFrontier/NonClassicalUsAndStabilizerBridge.lean} (1{,}321 lines, in namespace \code{OmniFrontier.NonClassicalUs}) unifies Tao--Ziegler low-characteristic non-classical polynomials \cite{TaoZiegler2012}, the quantum stabilizer--$U^3$ correspondence \cite{GrossNezamiWalter2021,BrietEtAl2026}, and high-order partition rank vs.\ slice rank separation \cite{Naslund2020}.
+
+\subsection{Exact All-\texorpdfstring{$k$}{k} Dyadic and Ternary Non-Classical Carry-Phase Towers}
+Over $\F_2^n$ (identified with $[0, 2^n)$ under bitwise XOR), let $\wt_2(x)$ denote the integer Hamming weight. Over $\F_3^n$, let $\wt_3(x) = \sum_{i < n} x_i \in \Z$ with $x_i \in \{0,1,2\}$.
+
+\begin{theorem}[All-$k$ Dyadic and Ternary Non-Classical Polynomial Towers]\label{thm:nonclassical}
+\leavevmode
+\begin{enumerate}
+\item \emph{Exact dyadic carry formula:} For every $n \in \N$, shift $h \in \N$, shift list $hs$ of length $k$, and $x \in \N$, writing $a = h \wedge \bigwedge hs$ (bitwise AND),
+\[
+\Delta_{h, hs}\,\wt_2(x) = (-2)^k \wt_2(a) + (-2)^{k+1} \wt_2(x \wedge a)
+\]
+(\code{dyadic_carry_iter_diff_exact}). Hence $2^k \mid \Delta^{k+1}\wt_2(x)$ universally, whereas for all $n \ge 1, k \ge 1$, $\Delta_1^k \wt_2(0) = (-2)^{k-1}$ is not divisible by $2^k$ (\code{dyadic_nonclassical_annihilation_all_k}, \code{dyadic_nonclassical_sharp_all_k}). Thus $\wt_2 / 2^k \bmod 1$ is an exact non-classical polynomial of degree $k$ for every $k \ge 1$ ($U^4, U^5, U^6, \dots$).
+\item \emph{Exact ternary carry tower:} For every $n \ge 1$ and $k \ge 1$, every $2k$-fold additive derivative over $\F_3^n$ satisfies $3^k \mid \Delta^{2k}\wt_3(x)$ universally, whereas $3^k \nmid \Delta_{e_0}^{2k-1}\wt_3(0)$ (\code{ternary_1d_two_step_div3}, \code{ternary_nonclassical_annihilation_all_k}, \code{ternary_nonclassical_sharp_all_k}). Thus $\wt_3 / 3^k \bmod 1$ has exact non-classical degree $2k-1$ (certifying $U^4(\F_3^n)$ mod $9$ at $k=2$ and $U^6(\F_3^n)$ mod $27$ at $k=3$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Quantum Stabilizer 4th Moment \texorpdfstring{$= 2^n U^3$}{= 2n U3} Identity and CCZ Magic Gap}
+For any integer state vector $\psi : [0, 2^n) \to \Z$, define the unnormalized Weyl--Pauli correlations $W_\psi(a,b) = \sum_{x < 2^n} (-1)^{\langle a, x \rangle} \psi(x)\psi(x \oplus b)$, fourth moment $M_4(\psi) = \sum_{a,b < 2^n} W_\psi(a,b)^4$, and Gowers $U^3$ cube sum $U_3(\psi) = \sum_{x, h_1, h_2, h_3 < 2^n} \prod_{\omega \in \{0,1\}^3} \psi(x \oplus \omega \cdot h)$.
+
+\begin{theorem}[Quantum Stabilizer--$U^3$ Bridge and CCZ Gap]\label{thm:stabilizer}
+\leavevmode
+\begin{enumerate}
+\item For every $n \in \N$ and every $\psi : [0, 2^n) \to \Z$, $M_4(\psi) = 2^n \, U_3(\psi)$ (\code{walsh_fourth_moment_eq_gowers_u2}, \code{stabilizer_moment_eq_gowers_u3_all_n}).
+\item For every $\pm 1$ phase state ($\psi(x)^2 = 1$), $M_4(\psi) \le (2^n)^5$, with equality if and only if every 3-dimensional multiplicative cube $\prod_{\omega \in \{0,1\}^3} \psi(x \oplus \omega \cdot h) = 1$, i.e.\ $\psi$ is a pure quadratic stabilizer phase (\code{stabilizer_u3_rigidity_pm1}).
+\item For the 3-qubit CCZ magic state $\psi_{\mathrm{CCZ}}(x) = (-1)^{x_0 x_1 x_2}$ on $\F_2^3$,
+\[
+U_3(\psi_{\mathrm{CCZ}}) = 1408, \qquad M_4(\psi_{\mathrm{CCZ}}) = 11264, \qquad \frac{M_4(\psi_{\mathrm{CCZ}})}{(2^3)^5} = \frac{11}{32}
+\]
+(\code{ccz_magic_state_exact_gap_11_32}), quantifying its exact non-stabilizer magic gap.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact All-\texorpdfstring{$N$}{N} 4D Partition Rank 1 vs.\ Slice Rank \texorpdfstring{$N$}{N} Separation}
+Using a pivot-preserving cross-multiplication integer elimination lemma (\code{exists_nonzero_int_ortho}, zero division), we prove the exact linear-growth separation between 4-tensor partition rank and slice rank on $T_N(x,y,z,w) = \delta_{x,y}\,\delta_{z,w} = (I_N \otimes I_N)_{x,y,z,w}$.
+
+\begin{theorem}[4D Partition Rank vs.\ Slice Rank]\label{thm:pr-sr}
+For every $N \ge 1$, the 4-tensor $T_N = I_N \otimes I_N$ over $\Z$ satisfies
+\[
+\PR_4(T_N) = 1 \qquad\text{and}\qquad \SR_4(T_N) = N.
+\]
+\noindent The theorem \code{partition_rank_4d_vs_slice_rank_exact_N} certifies \code{HasPartitionRank4Le1} and refutes \code{HasSliceRank4Le} below $N$ on \code{diagProdTensor4}.
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 5: Abelian-Code Submodularity, Universal \texorpdfstring{$d$}{d}-Corner Cut-Rank, Matroid Greedy Optimality, and Adelic Scale Lock}\label{sec:pillar5}
+
+The module \code{OmniFrontier/ATGSubmodularityAndExteriorMatroids.lean} (1{,}344 lines, in namespace \code{OmniFrontier.ATGSubmodularity}) mechanizes the finite algebraic-combinatorial cores of abelian product-code submodularity, universal $d$-corner non-MDS separation, Rado--Edmonds matroid optimization \cite{Rado1957,Edmonds1971,Lovasz1983}, and $p$-adic ultrametric geometry.
+
+\begin{theorem}[Abelian Product-Code Submodularity and $d$-Corner Cut-Rank Law]\label{thm:atg-code}
+\leavevmode
+\begin{enumerate}
+\item Let $C \le \prod_{i < k} \Z/m_i\Z$ be any finite abelian product code (\code{AbelianProductCode k}), and for $S \subseteq [0,k)$ let $\pi_S(C)$ and $K_S = \ker(\pi_S)$ denote its coordinate projection and projection kernel. Then for all $S, T \subseteq [0,k)$:
+\begin{gather*}
+|C| = |\pi_S(C)| \cdot |K_S|, \qquad |\pi_{S \cup T}(C)| \cdot |\pi_{S \cap T}(C)| \le |\pi_S(C)| \cdot |\pi_T(C)|, \\
+|K_S|\cdot|K_{S^c}| \le |C| \le |\pi_S(C)|\cdot|\pi_{S^c}(C)|.
+\end{gather*}
+These are proved in \code{subgroup_lagrange_proj_kernel}, \code{subgroup_kernel_mul_le}, \code{abelian_code_projection_submodular}, and \code{abelian_code_cut_rank_divisibility}.
+\item For every dimension $d \ge 2$ and modulus $m \ge 2$, the $d$-corner code $\{(x, x+h e_1, \dots, x+h e_d) \in ((\Z/m\Z)^d)^{d+1}\}$ satisfies: (a)~every single vertex projection is surjective onto $(\Z/m\Z)^d$ with $m$ fibers; (b)~any two distinct vertices uniquely determine both $x$ and $h$; and (c)~for all $d \ge 3$, $|C| = m^{d+1} < m^{2d}$, certifying a strict non-MDS cut-rank deficit (\code{d_corner_code_cut_rank_law}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Lov\'{a}sz-Extension Abel Identity and Rado--Edmonds Greedy Optimality]\label{thm:matroid}
+Let $M$ be a finite matroid on $\{0,\dots,n-1\}$ with rank function $\rk$ (\code{FinMatroid n}), and define the greedy indicator $g(i) = \rk([0,i]) - \rk([0,i-1])$. Then:
+\begin{enumerate}
+\item For any $F, w : \N \to \Z$ with $F(0)=0$ and $w(n)=0$, $\sum_{i < n} w(i)(F(i+1) - F(i)) = \sum_{j < n} (w(j) - w(j+1)) F(j+1)$ (\code{lovasz_extension_abel_identity}).
+\item $g(i) \in \{0,1\}$, $g$ belongs to the matroid polytope $P(\rk) = \{x : \forall S,\; \sum_{i \in S} x_i \le \rk(S)\}$, and for every non-increasing weight vector $w(0) \ge \dots \ge w(n-1) \ge w(n) = 0$ and every $x \in P(\rk)$, $\sum_{i < n} w(i) x(i) \le \sum_{i < n} w(i) g(i)$ (\code{lovasz_extension_greedy_upper_bound}, \code{rado_edmonds_matroid_greedy_optimal}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Adelic $v_p$ Ultrametric and Odd-Prime 3-AP Scale Lock]\label{thm:adelic}
+For every prime $p$ and positive integers $a, b, d$: (i)~$v_p(ab) = v_p(a) + v_p(b)$; (ii)~$\min(v_p(a), v_p(b)) \le v_p(a+b)$, with equality $v_p(a+b) = v_p(a)$ whenever $v_p(a) < v_p(b)$; and (iii)~if $p \ge 3$ and $v_p(a) = v_p(a+d) = v_p(a+2d)$, then $v_p(a) \le v_p(d)$ (\code{vp_eq_iff}, \code{vp_mul}, \code{ultrametric_triangle_and_3ap_scale_lock}).
+\end{theorem}
+
+\FloatBarrier
+\section{Pillar 6: Sovereign Digit-Curvature Behrend Sets, Multiplicative Exports, and Curved Parabola Shells}\label{sec:pillar6}
+
+Module \code{OmniFrontier/SovereignBehrendMultiplicativeAndExtremals.lean} (1{,}070 lines, namespace \code{OmniFrontier.SovereignBehrend}) provides a 100\% self-contained formalization of Behrend's spherical-shell construction \cite{Behrend1946} and exports its curvature obstruction to multiplicative progressions and simultaneous parabolic curves.
+
+\begin{theorem}[Sovereign Behrend, Multiplicative Export, and Curved Parabola Shells]\label{thm:behrend-curv}
+\leavevmode
+\begin{enumerate}
+\item \emph{Sovereign digit-curvature Behrend:} For all $B \ge 2$ and $d \in \N$, there exist a radius $R \le d(B-1)^2$ and a 3-AP-free duplicate-free subset $S \subset [0, (2B-1)^d)$ satisfying
+\[
+(d(B-1)^2 + 1)\,|S| \ge B^d,
+\]
+established in \code{behrend_carry_free_digit_ap3}, \code{behrend_sphere_convexity}, and \code{sovereign_digit_curvature_behrend}.
+\item \emph{Multiplicative prime-encoding export:} For any list $ps = [p_0,\dots,p_{d-1}]$ of $d$ distinct primes and any $B \ge 2$, prime-exponent encoding $x \mapsto \prod_j p_j^{x_j}$ yields a duplicate-free subset $M \subset \N_+$ containing no nontrivial geometric 3-AP ($ac = b^2 \implies a = b = c$) with $(d(B-1)^2 + 1)|M| \ge B^d$ (\code{vp_primeEncode_eq}, \code{multiplicative_3ap_free_behrend_export}). More generally, the same encoding transfers any coordinatewise $k$-AP-free lattice set $E$ to a geometric-$k$-AP-free subset of $\N_+$ (\code{multiplicative_kap_free_general_export}); concretely, $W = \{12, 18, 20, 45, 50, 75\}$ is certified geometric-3-AP-free with zero axioms (\code{geom3ap_free_witness_6_elements}).
+\item \emph{Simultaneous parabola and 3-AP-free curved lattice shells:} Using the curved potential $\Phi(x,y) = \sum_{j < d} (x_j^2 + y_j) \le d B(B-1)$ on $[0,B)^d \times [0,B)^d$, for all $B, d \in \N$ there exists a level shell $S_{\mathrm{shell}}$ satisfying $(d B(B-1) + 1)|S_{\mathrm{shell}}| \ge B^{2d}$ that simultaneously avoids every nontrivial generalized parabolic triple
+\[
+(x, y),\quad (x+h,\, y + c h^2 + k),\quad (x+2h,\, y + 4 c h^2 + 2k) \qquad (\text{coordinatewise})
+\]
+simultaneously for \emph{all} $c \in \N$---covering both linear 3-APs ($c = 0$) and unit parabolas ($c = 1$) at once (\code{parabola_and_3ap_free_curved_lattice_shell}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch of (3)]
+On any level shell $\Phi(x,y) = R$, consider a coordinatewise triple of points $(x^{(0)}, y^{(0)})$, $(x^{(1)}, y^{(1)})$, and $(x^{(2)}, y^{(2)})$ obeying $x^{(0)}_j + x^{(2)}_j = 2 x^{(1)}_j$ and
+\[
+y^{(0)}_j + y^{(2)}_j - 2 y^{(1)}_j = 2 c \bigl(x^{(1)}_j - x^{(0)}_j\bigr)^2 \qquad (0 \le j < d).
+\]
+Evaluating the second difference of $\Phi$ yields the exact integer identity
+\[
+0 = \Phi(x^{(0)}, y^{(0)}) + \Phi(x^{(2)}, y^{(2)}) - 2 \Phi(x^{(1)}, y^{(1)}) = 2(c + 1) \sum_{j < d} \bigl(x^{(1)}_j - x^{(0)}_j\bigr)^2.
+\]
+Since $c \ge 0$ implies $2(c + 1) \ge 2 > 0$, every square term vanishes identically, forcing $x^{(0)} = x^{(1)} = x^{(2)}$.
+\end{proof}
+
+\FloatBarrier
+\section{Formal Verification Architecture, Controls, and Exact-Integer Oracle}\label{sec:arch}
+
+Table~\ref{tab:modules} summarizes the complete zero-Mathlib Lean~4.36.0 codebase. All 12 modules build with \code{autoImplicit = false} and \code{warningAsError = true}, with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, zero \code{maxHeartbeats}, and zero custom axioms.
+
+\begin{table}[ht]
+\centering
+\caption{Complete zero-Mathlib Lean~4.36.0 module inventory (12 files, 12{,}797 lines, 278 proved theorems, 102 axiom-audited declarations).}
+\label{tab:modules}
+{\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Module Path & Lines & Theorems & Defs/Structs \\
+\midrule
+\code{OmniFrontier/Core.lean} & 724 & 51 & 10 \\
+\code{OmniFrontier/HubickaFinKAndProofMining.lean} & 2{,}901 & 61 & 47 \\
+\code{OmniFrontier/BochnerDelsarteDualSarkozy.lean} & 3{,}006 & 45 & 17 \\
+\code{OmniFrontier/NOFGridNormAndMatrixMixing.lean} & 1{,}427 & 18 & 23 \\
+\code{OmniFrontier/NonClassicalUsAndStabilizerBridge.lean} & 1{,}321 & 18 & 19 \\
+\code{OmniFrontier/ATGSubmodularityAndExteriorMatroids.lean} & 1{,}344 & 34 & 17 \\
+\code{OmniFrontier/SovereignBehrendMultiplicativeAndExtremals.lean} & 1{,}070 & 19 & 5 \\
+\code{OmniFrontier/NonVacuityAndControls.lean} & 419 & 21 & 6 \\
+\code{OmniFrontier.lean} & 81 & 1 & 0 \\
+\code{Challenge.lean} & 286 & 0 & 10 \\
+\code{Solution.lean} & 82 & 10 & 0 \\
+\code{VerifyAxioms.lean} & 136 & 0 & 0 \\
+\midrule
+\textbf{Total} & \textbf{12{,}797} & \textbf{278} & \textbf{154} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Multi-Layer Falsifiability and Independent Replay}
+\begin{itemize}
+\item \textbf{Palomar Challenge/Solution isolation:} \code{Challenge.lean} specifies 10 self-contained crown targets (\code{C1}--\code{C10}) spanning all six pillars; \code{Solution.lean} discharges all 10 (\code{solve_C1}--\code{solve_C10}); \code{VerifyAxioms.lean} prints {\small\texttt{\#print axioms}} for all 102 exported declarations, verified byte-for-byte against \code{audit_artifacts/verify_axioms_output.txt} and \code{README.md} by \code{scripts/check_readme_axioms.py}.
+\item \textbf{Independent kernel replay and tamper testing:} \code{lake env leanchecker --fresh Solution} transitively replays the full 12{,}797-line proof object from scratch with exit code~0. A live negative tamper test confirms that the active Lean~4.36.0 kernel rejects a deliberately false theorem (\code{2 + 2 = 5}) with non-zero exit code.
+\item \textbf{Non-vacuity and adversarial controls:} \code{OmniFrontier/NonVacuityAndControls.lean} provides 10 concrete witnesses instantiating every abstract hypothesis bundle (\code{BlockSeq 1}, Paley \code{PrimeMultSubgroup 5}, \code{NOF3Protocol}, \code{AbelianProductCode 3} over $\F_5$, uniform matroid $U_{2,3}$, etc.) and 8 adversarial negative controls proving strict sharpness (rejection of size $4$ in $\F_7$ and size $7$ in $\F_{31}$ for cubic S\'{a}rk\"{o}zy, rejection of size $2$ in $\F_3$ for square differences, non-divisibility at $2^3 \nmid \Delta_1^3\wt_2(0)$ and $3^3 \nmid \Delta_{e_0}^5\wt_3(0)$, CCZ failing the $2^{15}$ stabilizer ceiling, $\neg$\,\code{HasSliceRank4Le 3 2 diagProdTensor4}, and strict non-MDS $2^4 < 2^6$ at $d = 3$).
+\item \textbf{AST-audited zero-float Python oracle:} The script \code{scripts/verify_omnifrontier.py} (invoked with \code{--tamper-test}) enforces zero \code{ast.Div} nodes, zero \code{float} literals, and zero floating-point imports via self-AST inspection, independently cross-checks all six pillars in exact arbitrary-precision integer arithmetic (including all 15 cubic-S\'{a}rk\"{o}zy extremals, Paley $p \in \{5,13,17\}$, Footnote-4 $n \in \{1,2\}$, CCZ $11264/32768 = 11/32$, abelian-code submodularity, and curved parabola shells), and verifies that $4/4$ deliberate mutations are caught.
+\end{itemize}
+
+\FloatBarrier
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{references}
+}
+
+\end{document}

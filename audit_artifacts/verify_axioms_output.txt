@@ -1,0 +1,156 @@
+'OmniFrontier.HubickaFinK.finK_cardinality_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.HubickaFinK.finK_cardinality_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.HubickaFinK.tetris_blockAdd_disjoint' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.HubickaFinK.hales_jewett_1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.HubickaFinK.hales_jewett_dim_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.HubickaFinK.folkman_off_diagonal_all_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.HubickaFinK.folkman_finite_unions_all_m_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.HubickaFinK.folkman_integer_finite_sums_all_m_r' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.HubickaFinK.isLarge_hereditary' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.HubickaFinK.isLarge_partition_regular_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.HubickaFinK.isLarge_partition_regular_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.HubickaFinK.hubicka_large_shift_colouring_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.HubickaFinK.hubicka_fink_lower_level_insensitivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.HubickaFinK.quantitative_finite_sumset_extraction_cyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.HubickaFinK.quantitative_finite_sumset_pair_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.BochnerDelsarte.autoCorrKernel_isCyclicPSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.bochner_delsarte_dual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.bose_mesner_subgroup_energy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.BochnerDelsarte.all_k_power_sarkozy_fp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.paley_sarkozy_sharp_sqrt_p_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.BochnerDelsarte.square_diff_free_le_one_of_minus_one_nonsquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.BochnerDelsarte.prime_power_ring_constant_density_kth_power_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.BochnerDelsarte.bnb_no_indep_gt_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.cubic_upper_bound_of_bnb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.exact_cubic_p7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.exact_cubic_p13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.exact_cubic_p19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.exact_cubic_N25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.exact_cubic_p31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.BochnerDelsarte.exact_cubic_sarkozy_15_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NOFGridNorm.nof3_protocol_cylinder_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NOFGridNorm.cylinder3_monochromatic_is_cornerFree2D' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.NOFGridNorm.nof3_exactly_N_corners_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NOFGridNorm.ap3_free_coloring_to_nof3_cylinder_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.NOFGridNorm.nof4_protocol_cylinder_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NOFGridNorm.cylinder4_monochromatic_is_cornerFree3D' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.NOFGridNorm.nof4_exactly_N_3d_corners_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.NOFGridNorm.footnote4F_slice_gram_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NOFGridNorm.footnote4_u3_vs_u2k_exponential_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.NOFGridNorm.graph_k3_c4_box_mixing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NOFGridNorm.graph_k3_l2_c4_mixing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NOFGridNorm.nof3_cylinder_discrepancy_box3_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.NonClassicalUs.dyadic_carry_iter_diff_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NonClassicalUs.dyadic_nonclassical_annihilation_all_k' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.NonClassicalUs.dyadic_nonclassical_sharp_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NonClassicalUs.ternary_1d_two_step_div3' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.NonClassicalUs.ternary_nonclassical_annihilation_all_k' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.NonClassicalUs.ternary_nonclassical_sharp_all_k' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.NonClassicalUs.walsh_fourth_moment_eq_gowers_u2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.NonClassicalUs.stabilizer_moment_eq_gowers_u3_all_n' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.NonClassicalUs.stabilizer_u3_rigidity_pm1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.NonClassicalUs.ccz_magic_state_exact_gap_11_32' depends on axioms: [propext]
+'OmniFrontier.NonClassicalUs.exists_nonzero_int_ortho' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.NonClassicalUs.partition_rank_4d_vs_slice_rank_exact_N' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.ATGSubmodularity.subgroup_lagrange_proj_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.ATGSubmodularity.subgroup_kernel_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.ATGSubmodularity.abelian_code_projection_submodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.ATGSubmodularity.abelian_code_cut_rank_divisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.ATGSubmodularity.d_corner_code_cut_rank_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.ATGSubmodularity.lovasz_extension_abel_identity' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.ATGSubmodularity.lovasz_extension_greedy_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.ATGSubmodularity.rado_edmonds_matroid_greedy_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.ATGSubmodularity.vp_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.ATGSubmodularity.vp_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.ATGSubmodularity.ultrametric_triangle_and_3ap_scale_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.SovereignBehrend.behrend_carry_free_digit_ap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.SovereignBehrend.behrend_sphere_convexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.SovereignBehrend.sovereign_digit_curvature_behrend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.SovereignBehrend.vp_primeEncode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.SovereignBehrend.multiplicative_3ap_free_behrend_export' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.SovereignBehrend.multiplicative_kap_free_general_export' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.SovereignBehrend.geom3ap_free_witness_6_elements' does not depend on any axioms
+'OmniFrontier.SovereignBehrend.parabola_and_3ap_free_curved_lattice_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OmniFrontier.nonvac_finK_card_k2_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.nonvac_blockSeq_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.nonvac_paley_F5_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.nonvac_bochner_autocorr_F7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.nonvac_nof3_protocol_exactly4' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.nonvac_footnote4_n2_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.nonvac_stabilizer_constant_hits_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.nonvac_abelian_code_3ap_F5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.nonvac_uniform_matroid_U23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.nonvac_sovereign_behrend_and_parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.adversarial_cubic_p7_rejects_size4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.adversarial_cubic_p31_rejects_size7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.adversarial_p3_square_free_rejects_size2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.adversarial_dyadic_U4_not_classical_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.adversarial_ternary_U6_not_order5' depends on axioms: [propext, Quot.sound]
+'OmniFrontier.adversarial_ccz_is_not_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.adversarial_4d_slice_rank_rejects_2_at_N3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.adversarial_d3_corner_code_strictly_non_mds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmniFrontier.omni_frontier_master_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_C10' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "Omnidomain Additive-Combinatorial Frontiers in Zero-Mathlib Lean 4: Hubicka FIN_k Largeness, Bochner-Delsarte and Paley Sarkozy Duality, NOF Grid-Norm Separation, Non-Classical Gowers and Quantum Stabilizer Rigidity, Abelian-Code Submodularity, and Sovereign Curved Behrend Bridges for Erdos Problem #142"
+message: "If you use this Lean 4.36.0 formalization, exact-integer oracle, or monograph, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-23"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/erdos-142-omnidomain-atg-nof-fink-dual-and-nonclassical-crowns"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: 0_0@0thernes.art
+    website: "https://0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Gowers FIN_k theorem"
+  - "Hales-Jewett theorem"
+  - "Folkman theorem"
+  - "Bochner-Delsarte duality"
+  - "Paley Sarkozy theorem"
+  - "cubic Sarkozy extremals"
+  - "Number-on-Forehead communication complexity"
+  - "Chandra-Furst-Lipton corners"
+  - "non-classical polynomials"
+  - "Gowers norms"
+  - "quantum stabilizer states"
+  - "partition rank vs slice rank"
+  - "abelian code submodularity"
+  - "Rado-Edmonds matroid greedy algorithm"
+  - "Behrend construction"
+  - "Lean 4"
+  - "formal verification"
