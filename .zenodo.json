@@ -1,0 +1,37 @@
+{
+  "title": "Omnidomain Additive-Combinatorial Frontiers in Zero-Mathlib Lean 4: Hubicka FIN_k Largeness, Bochner-Delsarte and Paley Sarkozy Duality, NOF Grid-Norm Separation, Non-Classical Gowers and Quantum Stabilizer Rigidity, Abelian-Code Submodularity, and Sovereign Curved Behrend Bridges",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-23",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "description": "Zero-Mathlib Lean 4.36.0 formalization (12 Lean files, 12,797 lines, 278 proved theorems, 102/102 audited declarations strictly within [propext, Classical.choice, Quot.sound], 10 Palomar Challenge/Solution suites, 10 non-vacuity witnesses, 8 adversarial negative controls, Ubuntu CI #51428587467 SUCCESS passing lake build, 102/102 VerifyAxioms audit, leanchecker --fresh Solution, AST zero-float zero-ast.Div Python oracle + live Lean tamper test, and 30/30 sha256sum -c CHECKSUMS.sha256, DigiCert RFC 3161 TSA f9a1314e, 10-page 0-warning 0.00-pt AMS-LaTeX monograph) uniting six zero-overlap additive-combinatorics pillars surrounding Erdos Problem #142 (R336-R341): (1) Gowers FIN_k exact cardinality & disjoint-support tetris homomorphism, constructive all-(A,r,d) Hales-Jewett and all-(m,r) Folkman finite-unions/integer-sums, Hubicka (Dec 2026, arXiv:2612.25362) ultrafilter-free FIN_k largeness & lower-level insensitivity, and exact quantitative finite sumset extraction over Z/NZ and N; (2) cyclic Bochner-Delsarte PSD LP duality, pure-integer Bose-Mesner all-k-power Sarkozy bound |A|^2 |H|^2 <= (p-|H|)(p-|A|)^2, pure-integer sharp Paley bound |A|^2 <= p for every symmetric index-2 subgroup of F_p^x, |A| <= 1 when -1 is a non-residue, universal prime-power constant-density barrier pZ/p^kZ, and complete pure-kernel (0 native_decide) exact cyclic cubic-Sarkozy classification across 15 moduli N = 7..19, 25, 31 (3,4,4,1,1,2,4,3,1,4,1,4,4, prime-square jump 5 at N=25, and non-AP witness [0,3,6,12,17,24] achieving 6 at p=31); (3) deterministic 3-party and 4-party NOF Chandra-Furst-Lipton corners lower bounds (M^2 <= 2^c c_2, M^3 <= 2^c c_3), exact converse lifting any 3-AP-free T-coloring of [0,4N] to an Exactly-N cylinder cover, all-(n,k) exact exponential separation on the Kelley-Lyu (arXiv:2505.01587) Footnote-4 tensor (box3Norm8 = N^6 vs slice gridNormK2k = Schatten2k = N^(k+1)), and exact K_3/C_4/Babai-Nisan-Szegedy mixing; (4) exact all-k dyadic (2^k | Delta^(k+1) wt_2, 2^k nmid Delta_1^k wt_2(0) = (-2)^(k-1)) and ternary (3^k | Delta^(2k) wt_3, 3^k nmid Delta_(e0)^(2k-1) wt_3(0)) non-classical carry-phase towers, exact all-n quantum Weyl-Pauli fourth-moment = 2^n U^3 identity with +/-1 stabilizer rigidity and exact 3-qubit CCZ magic gap 11264/32768 = 11/32, and exact all-N 4D tensor separation PR_4(I_N tensor I_N) = 1 vs SR_4(I_N tensor I_N) = N; (5) finite abelian product-code Lagrange identity & multiplicative projection submodularity, universal d-corner non-MDS cut-rank separation (m^(d+1) < m^(2d) for all d >= 3), Rado-Edmonds matroid greedy optimality via Lovasz-extension Abel summation-by-parts, and adelic v_p ultrametric & odd-prime 3-AP scale lock; (6) 100% sovereign digit-curvature Behrend construction, multiplicative prime-encoding exports for 3-AP and general k-AP-free sets (0-axiom witness [12,18,20,45,50,75]), and simultaneous generalized parabola + 3-AP-free curved lattice shells avoiding all c >= 0 parabolas. AI-assisted independent research; not externally peer reviewed.",
+  "keywords": [
+    "Erdős Problem #142",
+    "progression-free sets",
+    "additive combinatorics",
+    "Lean 4",
+    "formal verification",
+    "0thernes 0TH-2026-101"
+  ],
+  "notes": "Master Research Archive ID: 0TH-2026-101 (https://github.com/0thernes/0thernes-research-archive). Independent research preprint; not externally peer reviewed; AI-assisted under human direction.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/erdos-142-omnidomain-atg-nof-fink-dual-and-nonclassical-crowns/releases/tag/v1.0.0",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:7b2865984e167bf0d63f81314e394628876c6329",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    }
+  ]
+}
